@@ -1,0 +1,381 @@
+
+/* ================================
+   GLOBAL THEME
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --black: #050505;
+    --dark: #0a0a0a;
+    --card: #111111;
+    --border: #252525;
+    --cyan: #00e5ff;
+    --purple: #9b5cff;
+    --white: #ffffff;
+    --gray: #aaaaaa;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* ================================
+   NAVIGATION
+================================ */
+
+header {
+    background: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #dddddd;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 12px var(--cyan);
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        radial-gradient(circle at 80% 30%,
+        rgba(0, 229, 255, 0.10), transparent 30%),
+        radial-gradient(circle at 20% 80%,
+        rgba(155, 92, 255, 0.10), transparent 30%),
+        #050505;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.intro {
+    color: var(--cyan);
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.15;
+    margin: 15px 0;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 18px;
+    max-width: 650px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    background: var(--cyan);
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--cyan);
+    transition: 0.3s;
+    box-shadow: 0 5px 0 #007b89,
+                0 10px 25px rgba(0, 229, 255, 0.15);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 0 #007b89,
+                0 18px 35px rgba(0, 229, 255, 0.3);
+}
+
+.secondary {
+    background: transparent;
+    color: var(--cyan);
+}
+
+/* ================================
+   COMMON SECTIONS
+================================ */
+
+section {
+    padding: 85px 10%;
+}
+
+section h2 {
+    font-size: 34px;
+    margin-bottom: 35px;
+    display: inline-block;
+    position: relative;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 65%;
+    height: 3px;
+    margin-top: 8px;
+    background: linear-gradient(90deg,
+        var(--cyan), var(--purple));
+    border-radius: 5px;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+section p {
+    color: var(--gray);
+}
+
+/* ================================
+   3D CARD BASE DESIGN
+================================ */
+
+.skill-card,
+.project-card,
+.education-card {
+    position: relative;
+    background: linear-gradient(145deg,
+        #181818, #090909);
+    border: 1px solid #303030;
+    border-radius: 16px;
+    padding: 28px;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+
+    box-shadow:
+        0 8px 0 #050505,
+        0 15px 25px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Raised 3D hover effect */
+
+.skill-card:hover,
+.project-card:hover,
+.education-card:hover {
+    transform: translateY(-12px) rotateX(4deg) rotateY(-3deg);
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 14px 0 #003d45,
+        0 25px 45px rgba(0, 229, 255, 0.16),
+        0 0 25px rgba(0, 229, 255, 0.12);
+}
+
+/* ================================
+   SKILLS SECTION
+================================ */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+        minmax(220px, 1fr));
+    gap: 28px;
+    perspective: 1200px;
+}
+
+.skill-card {
+    min-height: 170px;
+}
+
+.skill-card h3 {
+    color: var(--cyan);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    font-size: 15px;
+}
+
+/* ================================
+   PROJECT SECTION
+================================ */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+        minmax(280px, 1fr));
+    gap: 35px;
+    perspective: 1200px;
+}
+
+.project-card {
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.project-card h3 {
+    color: var(--cyan);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.tech {
+    margin-top: auto;
+    padding-top: 15px;
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ================================
+   EDUCATION SECTION
+================================ */
+
+.education-card {
+    margin-bottom: 25px;
+    border-left: 3px solid var(--cyan);
+}
+
+.education-card h3 {
+    color: var(--cyan);
+    margin-bottom: 8px;
+}
+
+/* ================================
+   CONTACT SECTION
+================================ */
+
+#contact {
+    background:
+        radial-gradient(circle at center,
+        rgba(0, 229, 255, 0.06), transparent 55%),
+        #080808;
+    text-align: center;
+}
+
+#contact a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+#contact a:hover {
+    text-shadow: 0 0 12px var(--cyan);
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050505;
+    color: #777777;
+    border-top: 1px solid var(--border);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .education-card:hover {
+        transform: translateY(-6px);
+    }
+}
